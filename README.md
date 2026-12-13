@@ -4,6 +4,28 @@
 
 [MAC - AeroSpace](https://github.com/nikitabobko/AeroSpace)
 
+### Karabiner-Elements
+
+AeroSpace's workspace bindings need [Karabiner-Elements](https://karabiner-elements.pqrs.org).
+AeroSpace listens for combinations you never press:
+`ctrl-alt-shift-cmd-1`…`9` switches workspace and `ctrl-alt-cmd-1`…`9` moves the window.
+Karabiner sends these when you press Option+number and Option+Shift+number.
+This leaves Option+number free for Linear, where Ctrl(+Shift)+number is sent as Option(+Shift)+number.
+
+```
+brew install --cask karabiner-elements
+```
+
+After running `./stow.sh` (see [Config](#config)):
+
+1. Open Karabiner-Elements and allow its driver and Privileged Daemons when macOS asks.
+2. In System Settings → Privacy & Security, turn on Karabiner-Core-Service under Input Monitoring and Accessibility.
+   If it isn't listed, click **+** and add `/Applications/Karabiner-Elements.app/Contents/Helpers/Karabiner-Core-Service.app`.
+3. In Karabiner-Elements → Complex Modifications → Add predefined rule, enable both "AeroSpace and Linear shortcuts" rules.
+
+Until the rules are on, Option+number won't switch workspaces.
+`~/.config/karabiner/karabiner.json` isn't stowed because Karabiner rewrites it when its settings change.
+
 ## Shell
 
 ### Font
