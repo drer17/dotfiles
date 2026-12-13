@@ -1,0 +1,26 @@
+{
+  "title": "Caps Lock to Escape",
+  "rules": [
+    {
+      "description": "Caps Lock to Escape",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "escape"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

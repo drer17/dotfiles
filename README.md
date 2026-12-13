@@ -21,7 +21,8 @@ After running `./stow.sh` (see [Config](#config)):
 1. Open Karabiner-Elements and allow its driver and Privileged Daemons when macOS asks.
 2. In System Settings → Privacy & Security, turn on Karabiner-Core-Service under Input Monitoring and Accessibility.
    If it isn't listed, click **+** and add `/Applications/Karabiner-Elements.app/Contents/Helpers/Karabiner-Core-Service.app`.
-3. In Karabiner-Elements → Complex Modifications → Add predefined rule, enable both "AeroSpace and Linear shortcuts" rules.
+3. In Karabiner-Elements → Complex Modifications → Add predefined rule, enable both "AeroSpace and Linear shortcuts" rules and "Caps Lock to Escape".
+   Karabiner bypasses macOS's Modifier Keys setting, so Caps Lock → Escape has to be set here.
 
 Until the rules are on, Option+number won't switch workspaces.
 `~/.config/karabiner/karabiner.json` isn't stowed because Karabiner rewrites it when its settings change.
