@@ -21,7 +21,7 @@ config.colors = {
 	brights = { "#214969", "#E52E2E", "#4ade80", "#FFE073", "#A277FF", "#a277ff", "#24EAF7", "#24EAF7" },
 }
 
-config.font = wezterm.font("JetBrainsMono Nerd Font Mono")
+config.font = wezterm.font("JetBrainsMono Nerd Font")
 config.font_size = 16
 
 config.enable_tab_bar = false
