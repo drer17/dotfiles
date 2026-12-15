@@ -31,7 +31,13 @@ Until the rules are on, Option+number won't switch workspaces.
 
 ### Font
 
-[JetBrains Mono](https://www.nerdfonts.com/font-downloads)
+[JetBrainsMono Nerd Font](https://www.nerdfonts.com/font-downloads)
+
+```
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+WezTerm uses `JetBrainsMono Nerd Font`, not the `Mono` variant, which shrinks icons to one character cell.
 
 ### ZSH
 
@@ -53,7 +59,9 @@ Clone package manager...
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 ```
 
-Install packages
+Link the config first (see [Config](#config)). `./stow.sh` also links the status bar scripts, `cpu.sh` and `ram.sh`, into `~/.tmux`. `ram.sh` only works on macOS.
+
+Install packages, including `tmux-cpu`, which the status bar's CPU reading needs
 
 ```
 ~/.tmux/plugins/tpm/bin/install_plugins
