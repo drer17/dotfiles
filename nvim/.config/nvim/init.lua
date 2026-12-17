@@ -1,5 +1,10 @@
-vim.g.base46_cache = vim.fn.stdpath "data" .. "/base46/"
+-- Compiled theme, one copy per Neovim so that instances can't overwrite each
+-- other's on a light/dark switch. Neovim deletes it on exit.
+vim.g.base46_cache = vim.fn.tempname() .. "/"
 vim.g.mapleader = " "
+
+-- before plugins, as compiling a theme changes 'background'
+require "configs.appearance"
 
 -- bootstrap lazy and all plugins
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
@@ -20,6 +25,16 @@ require("lazy").setup({
     lazy = false,
     branch = "v2.5",
     import = "nvchad.plugins",
+  },
+
+  -- compile the theme before other plugins read it
+  {
+    "nvchad/base46",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("base46").compile()
+    end,
   },
 
   { import = "plugins" },

@@ -32,5 +32,22 @@ config.macos_window_background_blur = 50
 
 config.window_close_confirmation = "NeverPrompt"
 
+-- tmux and Neovim only ask for the background colour when they start, so they
+-- miss a light/dark switch. WezTerm reloads this config on a switch, so answer
+-- that question (OSC 11) again. Only they get it; a shell would print it.
+wezterm.on("window-config-reloaded", function(window)
+	-- The colour in use: WezTerm can run this file with the wrong appearance first.
+	local background = window:effective_config().colors.background
+	local rgb = background:gsub("#(%x%x)(%x%x)(%x%x)", "rgb:%1/%2/%3")
+	for _, tab in ipairs(window:mux_window():tabs()) do
+		for _, pane in ipairs(tab:panes()) do
+			local program = (pane:get_foreground_process_name() or ""):match("[^/]+$")
+			if program == "tmux" or program == "nvim" then
+				pane:send_text("\x1b]11;" .. rgb .. "\x1b\\")
+			end
+		end
+	end
+end)
+
 -- and finally, return the configuration to wezterm
 return config
